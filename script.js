@@ -1,41 +1,112 @@
 // ============================================================
-// HASIL AKHIR — Portofolio siap deploy
-// File JavaScript = PERILAKU website (yang bisa diklik/berubah).
-// Pola yang diulang: AMBIL elemen → DENGARKAN event → UBAH sesuatu.
+// Portofolio Rhasya | SMK Muhammadiyah 1 Taman
+// Interaksi menu mobile, tema gelap/terang, dan modal proyek
 // ============================================================
 
-// ---------- 1. Menu HP: buka-tutup saat ikon ☰ diklik ----------
-const menuToggle = document.getElementById('menuToggle'); // ambil tombol ☰
-const navLinks = document.getElementById('navLinks');     // ambil daftar menu
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+function closeMenu(returnFocus = false) {
+  navLinks.classList.remove('aktif');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  if (returnFocus) {
+    menuToggle.focus();
+  }
+}
 
 menuToggle.addEventListener('click', () => {
-  // toggle = tambah class jika belum ada, hapus jika sudah ada.
-  // Tampilannya diatur CSS: .nav-links.aktif { display: flex; }
-  navLinks.classList.toggle('aktif');
+  const isOpen = navLinks.classList.toggle('aktif');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
 });
 
-// Tutup menu setelah salah satu link diklik
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('aktif');
+  link.addEventListener('click', () => closeMenu(false));
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navLinks.classList.contains('aktif')) {
+    closeMenu(true);
+  }
+});
+
+// ---------- Tema gelap / terang ----------
+const themeToggle = document.getElementById('themeToggle');
+
+function applyTheme(isDark) {
+  document.body.classList.toggle('dark', isDark);
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  themeToggle.setAttribute(
+    'aria-label',
+    isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+  );
+}
+
+applyTheme(localStorage.getItem('tema') === 'gelap');
+
+themeToggle.addEventListener('click', () => {
+  const nextDark = !document.body.classList.contains('dark');
+  applyTheme(nextDark);
+  localStorage.setItem('tema', nextDark ? 'gelap' : 'terang');
+});
+
+// ---------- Modal detail proyek ----------
+const projectModal = document.getElementById('projectModal');
+const modalClose = document.getElementById('modalClose');
+const modalTitle = document.getElementById('modalTitle');
+const modalCategory = document.getElementById('modalCategory');
+const modalDesc = document.getElementById('modalDesc');
+const modalTech = document.getElementById('modalTech');
+const modalStatus = document.getElementById('modalStatus');
+let lastTrigger = null;
+
+document.querySelectorAll('.card-action').forEach((button) => {
+  button.addEventListener('click', () => {
+    lastTrigger = button;
+    modalTitle.textContent = button.dataset.title || '';
+    modalCategory.textContent = button.dataset.category || '';
+    modalDesc.textContent = button.dataset.description || '';
+    modalTech.textContent = button.dataset.tech || '';
+    modalStatus.textContent = button.dataset.status || '';
+    projectModal.showModal();
   });
 });
 
-// ---------- 2. Mode gelap, diingat lewat localStorage ----------
-const themeToggle = document.getElementById('themeToggle');
-
-// Saat halaman dibuka: cek pilihan tema yang tersimpan
-if (localStorage.getItem('tema') === 'gelap') {
-  document.body.classList.add('dark');
-  themeToggle.textContent = '☀️';
-}
-
-themeToggle.addEventListener('click', () => {
-  document.body.classList.toggle('dark');                 // ganti tema
-  const gelap = document.body.classList.contains('dark'); // true / false
-  themeToggle.textContent = gelap ? '☀️' : '🌙';           // ganti ikon
-  localStorage.setItem('tema', gelap ? 'gelap' : 'terang'); // simpan pilihan
+modalClose.addEventListener('click', () => {
+  projectModal.close();
 });
 
-// ---------- 3. Tahun otomatis di footer ----------
+projectModal.addEventListener('click', (event) => {
+  if (event.target === projectModal) {
+    projectModal.close();
+  }
+});
+
+projectModal.addEventListener('close', () => {
+  if (lastTrigger) {
+    lastTrigger.focus();
+    lastTrigger = null;
+  }
+});
+
+// ---------- Scroll reveal ringan (berhenti jika reduced-motion) ----------
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealTargets = document.querySelectorAll('.about-grid, .card, .contact-box');
+
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+  revealTargets.forEach((el) => el.classList.add('reveal'));
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealTargets.forEach((el) => observer.observe(el));
+}
+
+// ---------- Tahun otomatis di footer ----------
 document.getElementById('tahun').textContent = new Date().getFullYear();

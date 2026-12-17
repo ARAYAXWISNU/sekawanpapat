@@ -1,130 +1,313 @@
 <!DOCTYPE html>
-<!-- ============================================================
-     HASIL AKHIR — Portofolio siap deploy
-     File HTML = KERANGKA website (isi dan strukturnya).
-     ============================================================ -->
 <html lang="id">
 
 <head>
-  <!-- Agar huruf Indonesia & emoji tampil benar -->
   <meta charset="UTF-8">
-  <!-- WAJIB untuk website responsif: lebar halaman = lebar layar HP -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Teks yang muncul di tab browser -->
-  <title>rhasya | Portofolio</title>
-  <!-- [SESI 2] Font Poppins dari Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Menghubungkan file CSS (gaya tampilan) -->
+  <title>Rhasya | Portofolio TKJ SMK Muhammadiyah 1 Taman</title>
+  <meta name="description" content="Portofolio Rhasya, siswa Teknik Komputer dan Jaringan di SMK Muhammadiyah 1 Taman.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
 
-  <!-- ===== NAVBAR: logo, menu, tombol tema & menu HP ===== -->
   <header class="navbar">
-    <a href="#" class="logo">rhasya</a>
-    <nav>
-      <!-- href="#tentang" = lompat ke elemen yang punya id="tentang" -->
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#kontak">Kontak</a></li>
-      </ul>
-    </nav>
-    <div class="nav-actions">
-      <!-- Tombol ini baru berfungsi di Sesi 4 (JavaScript) -->
-      <button id="themeToggle" class="icon-btn" aria-label="Ganti tema">🌙</button>
-      <button id="menuToggle" class="icon-btn menu-btn" aria-label="Buka menu">☰</button>
+    <div class="container nav-inner">
+      <a href="#beranda" class="logo">
+        <span class="logo-name">rhasya</span>
+        <span class="logo-school">TKJ SMKM 1 Taman</span>
+      </a>
+
+      <nav aria-label="Navigasi utama">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Aktifkan mode gelap" aria-pressed="false">
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="menuToggle" class="icon-btn menu-btn" aria-label="Buka menu navigasi"
+          aria-expanded="false" aria-controls="navLinks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="menu-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===== HERO: kesan pertama pengunjung ===== -->
+  <main id="konten-utama">
     <section class="hero" id="beranda">
       <div class="container hero-content">
-        <!-- alt = teks pengganti untuk pembaca layar / jika gambar gagal -->
-        <img src="images/foto.jpg" alt="Foto Nama Kamu" class="hero-foto">
-        <div>
-          <p class="hero-sapa">Halo, saya</p>
-          <!-- h1 hanya dipakai SEKALI per halaman: judul utama -->
-          <h1>rhasya</h1>
-          <p class="hero-peran">Web Developer Pemula</p>
-          <a href="#proyek" class="btn">Lihat Proyek Saya</a>
+        <div class="hero-text">
+          <p class="hero-kicker">Siswa Teknik Komputer &amp; Jaringan, SMK Muhammadiyah 1 Taman</p>
+          <h1>Rhasya</h1>
+          <p class="hero-desc">
+            Mempelajari infrastruktur jaringan komputer dan pengembangan web dasar dengan struktur kode yang rapi serta
+            responsif.
+          </p>
+          <div class="hero-cta">
+            <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
+            <a href="#kontak" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="images/foto.jpg" alt="Foto profil Rhasya, siswa TKJ SMK Muhammadiyah 1 Taman" class="hero-foto"
+            width="715" height="834" fetchpriority="high">
         </div>
       </div>
     </section>
 
-    <!-- ===== TENTANG SAYA + KEAHLIAN ===== -->
-    <section id="tentang">
+    <section id="tentang" class="section-about">
       <div class="container">
-        <h2>Tentang Saya</h2>
-        <p>Saya siswa SMK Muhammadiyah 1 Taman, dan saya sedang mempelajari kejuruan mengenai Teknik Komputer Jaringan
-        </p>
-        <h3>Keahlian</h3>
-        <ul class="skills">
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Git &amp; GitHub</li>
-          <li>Desain UI</li>
-        </ul>
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>Tentang &amp; Keahlian</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <p>
+              Saya siswa kelas kejuruan <strong>Teknik Komputer &amp; Jaringan (TKJ)</strong> di
+              <strong>SMK Muhammadiyah 1 Taman</strong>. Saat ini saya fokus mengasah keterampilan
+              membangun halaman web statis dengan HTML, CSS, dan JavaScript sambil memahami dasar
+              jaringan komputer.
+            </p>
+            <dl class="school-meta">
+              <div class="meta-row">
+                <dt>Sekolah</dt>
+                <dd>SMK Muhammadiyah 1 Taman</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Kompetensi Keahlian</dt>
+                <dd>Teknik Komputer &amp; Jaringan (TKJ)</dd>
+              </div>
+              <div class="meta-row">
+                <dt>Fokus Belajar</dt>
+                <dd>Web Dasar &amp; Administrasi Jaringan</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="skills-panel">
+            <h3>Keahlian Teknis</h3>
+            <div class="skills-group">
+              <p class="skills-label">Pengembangan Web</p>
+              <ul class="skills">
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>JavaScript</li>
+                <li>Desain UI</li>
+              </ul>
+            </div>
+            <div class="skills-group">
+              <p class="skills-label">Alat &amp; Dasar TKJ</p>
+              <ul class="skills">
+                <li>Git &amp; GitHub</li>
+                <li>Dasar Jaringan &amp; IP</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== PROYEK: satu <article> = satu kartu ===== -->
-    <section id="proyek">
+    <section id="proyek" class="section-projects">
       <div class="container">
-        <h2>Proyek</h2>
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>Proyek Pilihan</h2>
+        </div>
+
         <div class="project-grid">
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek1/600/400" alt="Tampilan proyek 1">
+          <article class="card card-featured">
+            <figure class="card-preview preview-school" aria-label="Pratinjau konsep desain ulang website sekolah">
+              <div class="preview-frame">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-tag">SMK Muhammadiyah 1 Taman</div>
+                  <div class="preview-line lg"></div>
+                  <div class="preview-line md"></div>
+                  <div class="preview-cols">
+                    <div></div>
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="preview-caption">Pratinjau Konsep</figcaption>
+            </figure>
+
             <div class="card-body">
-              <h3>Website Toko Kue</h3>
-              <p>Landing page untuk UMKM kue rumahan.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek2/600/400" alt="Tampilan proyek 2">
-            <div class="card-body">
-              <h3>Aplikasi To-Do List</h3>
-              <p>Pencatat tugas harian dengan JavaScript.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="https://picsum.photos/seed/proyek3/600/400" alt="Tampilan proyek 3">
-            <div class="card-body">
+              <span class="card-category">Proyek Unggulan</span>
               <h3>Desain Ulang Website Sekolah</h3>
-              <p>Redesain tampilan agar mudah dibuka di HP.</p>
-              <a href="#" class="card-link">Lihat Proyek →</a>
+              <p>
+                Konsep pembaruan tampilan portal informasi SMK Muhammadiyah 1 Taman agar lebih mudah
+                dinavigasi melalui layar ponsel dan desktop.
+              </p>
+              <button type="button" class="card-action" data-title="Desain Ulang Website Sekolah"
+                data-category="Proyek Unggulan • UI &amp; Responsif"
+                data-description="Konsep redesain tampilan website sekolah untuk memudahkan siswa dan calon peserta didik membaca informasi jurusan TKJ, jadwal, serta profil sekolah di perangkat mobile."
+                data-tech="HTML5, CSS Grid, Flexbox, Desain Responsif" data-status="Konsep Latihan Sekolah (Pratinjau)">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <figure class="card-preview preview-cake" aria-label="Pratinjau konsep website toko kue">
+              <div class="preview-frame">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-tag">UMKM Lokal</div>
+                  <div class="preview-line lg"></div>
+                  <div class="preview-line sm"></div>
+                </div>
+              </div>
+              <figcaption class="preview-caption">Pratinjau Konsep</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <span class="card-category">Landing Page</span>
+              <h3>Website Toko Kue</h3>
+              <p>Halaman katalog produk untuk usaha kue rumahan dengan daftar menu yang ringkas.</p>
+              <button type="button" class="card-action" data-title="Website Toko Kue"
+                data-category="Landing Page • Praktik HTML &amp; CSS"
+                data-description="Halaman promosi satu layar untuk UMKM kue rumahan yang menampilkan daftar menu unggulan dan tombol pemesanan langsung."
+                data-tech="HTML5, CSS3, Layout Kartu" data-status="Latihan Mandiri (Pratinjau)">
+                Lihat Detail
+              </button>
+            </div>
+          </article>
+
+          <article class="card">
+            <figure class="card-preview preview-todo" aria-label="Pratinjau konsep aplikasi to-do list">
+              <div class="preview-frame">
+                <div class="preview-bar"><span></span><span></span><span></span></div>
+                <div class="preview-body">
+                  <div class="preview-tag">JavaScript DOM</div>
+                  <div class="preview-line md"></div>
+                  <div class="preview-line md"></div>
+                </div>
+              </div>
+              <figcaption class="preview-caption">Pratinjau Konsep</figcaption>
+            </figure>
+
+            <div class="card-body">
+              <span class="card-category">Aplikasi Web</span>
+              <h3>Aplikasi To-Do List</h3>
+              <p>Pencatat tugas harian sekolah dengan tambah, tandai selesai, dan hapus tugas via JavaScript.</p>
+              <button type="button" class="card-action" data-title="Aplikasi To-Do List"
+                data-category="Aplikasi Web • Praktik JavaScript"
+                data-description="Aplikasi pencatat tugas harian untuk membantu mengatur jadwal tugas sekolah menggunakan manipulasi DOM dan penyimpanan lokal browser."
+                data-tech="HTML5, CSS3, Vanilla JavaScript" data-status="Latihan Mandiri (Pratinjau)">
+                Lihat Detail
+              </button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== KONTAK ===== -->
-    <section id="kontak">
-      <div class="container">
-        <h2>Kontak</h2>
-        <p>Tertarik bekerja sama? Hubungi saya:</p>
+    <section id="kontak" class="section-contact">
+      <div class="container contact-box">
+        <div class="contact-info">
+          <div class="section-head">
+            <span class="section-num">03</span>
+            <h2>Kontak</h2>
+          </div>
+          <p>Terbuka untuk diskusi tugas sekolah, kolaborasi proyek web pemula, atau praktik kerja lapangan.</p>
+        </div>
+
         <ul class="contact-list">
-          <!-- mailto: membuka aplikasi email -->
-          <li><a href="mailto:email@contoh.com">email@contoh.com</a></li>
-          <li><a href="https://github.com/username">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/username">LinkedIn</a></li>
+          <li>
+            <a href="mailto:rhasya@contoh.sch.id">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">rhasya@contoh.sch.id [Placeholder]</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/rhasya [Placeholder]</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">linkedin.com/in/rhasya [Placeholder]</span>
+            </a>
+          </li>
         </ul>
       </div>
     </section>
   </main>
 
-  <!-- ===== FOOTER: tahun diisi otomatis oleh JavaScript ===== -->
   <footer>
-    <p>&copy; <span id="tahun"></span> Nama Kamu. Dibuat dengan HTML, CSS &amp; JS.</p>
+    <div class="container footer-inner">
+      <p>&copy; <span id="tahun"></span> Rhasya. Siswa TKJ SMK Muhammadiyah 1 Taman.</p>
+    </div>
   </footer>
 
-  <!-- JavaScript diletakkan paling bawah agar HTML sudah dimuat duluan -->
+  <dialog id="projectModal" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p id="modalCategory" class="modal-category"></p>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button type="button" id="modalClose" class="icon-btn modal-close" aria-label="Tutup detail proyek">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p id="modalDesc" class="modal-desc"></p>
+      <div class="modal-meta">
+        <div>
+          <span class="modal-meta-label">Teknologi</span>
+          <p id="modalTech"></p>
+        </div>
+        <div>
+          <span class="modal-meta-label">Status</span>
+          <p id="modalStatus"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 
